@@ -18,29 +18,41 @@
   the iteration process.
 -->
 
-**Language/Version**: [e.g., Python 3.11, Swift 5.9, Rust 1.75 or NEEDS CLARIFICATION]
+**Language/Version**: Python 3.12 (mandated by Constitution §II)
 
-**Primary Dependencies**: [e.g., FastAPI, UIKit, LLVM or NEEDS CLARIFICATION]
+**Primary Dependencies**: Enigma2 Twisted reactor, Enigma2 ConfigElement API, GNU gettext
 
-**Storage**: [if applicable, e.g., PostgreSQL, CoreData, files or N/A]
+**Storage**: Enigma2 ConfigElement persistence only — no raw file I/O for settings (Constitution §Technical Constraints)
 
-**Testing**: [e.g., pytest, XCTest, cargo test or NEEDS CLARIFICATION]
+**Testing**: pytest (desktop smoke tests for `noip/` modules, no Enigma2 runtime required)
 
-**Target Platform**: [e.g., Linux server, iOS 15+, WASM or NEEDS CLARIFICATION]
+**Target Platform**: OpenATV ≥ 6.x, OpenPLI ≥ 8.x on ARMv7/MIPS STBs (Constitution §I)
 
-**Project Type**: [e.g., library/cli/web-service/mobile-app/compiler/desktop-app or NEEDS CLARIFICATION]
+**Project Type**: Enigma2 plugin (autostart service + UI screens)
 
-**Performance Goals**: [domain-specific, e.g., 1000 req/s, 10k lines/sec, 60 fps or NEEDS CLARIFICATION]
+**Performance Goals**: Resident memory ≤ 8 MB above Enigma2 baseline; network timeout ≤ 15 s read (Constitution §III, §IV)
 
-**Constraints**: [domain-specific, e.g., <200ms p95, <100MB memory, offline-capable or NEEDS CLARIFICATION]
+**Constraints**: No blocking network calls in main thread; no asyncio; no third-party IPKs (Constitution §II, §IV)
 
-**Scale/Scope**: [domain-specific, e.g., 10k users, 1M LOC, 50 screens or NEEDS CLARIFICATION]
+**Scale/Scope**: Single-receiver to small farm deployments; background update interval configurable 1 min–24 h
 
 ## Constitution Check
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+Verify each gate before proceeding. Mark ✅ / ❌ / N/A.
+
+| # | Principle | Gate Question | Status |
+|---|-----------|--------------|--------|
+| I | OpenATV/OpenPLI Compatibility | Does this feature rely only on stdlib or bundled deps? No external IPKs assumed? | |
+| II | Python 3.12 Compatibility | Are all APIs used present and non-deprecated in Python 3.12? | |
+| III | Lightweight Memory Usage | Is resident memory impact estimated ≤ 8 MB above baseline? | |
+| IV | Non-Blocking Network Operations | Is all network I/O routed through Twisted reactor / eTimer? No blocking calls in main thread? | |
+| V | Stable Autostart Services | Does autostart use `config.plugins.noip.autostart` ConfigElement? No timer leak on restart? | |
+| VI | Clean Enigma2 UI Integration | Do screens inherit from `Screen`, use XML skins, and stay within `config.plugins.noip.*`? | |
+| VII | Modular Architecture | Does new code respect the one-way `noip/ → ui/` dependency rule? Does it declare `__all__`? | |
+
+> ❌ gates MUST be resolved or a Complexity Tracking entry added before implementation begins.
 
 ## Project Structure
 

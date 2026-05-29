@@ -1,0 +1,177 @@
+# enigma2-noip-plugin translation template
+# Copyright (C) 2026 enigma2-noip-plugin contributors
+msgid ""
+msgstr ""
+"Project-Id-Version: enigma2-noip-plugin 1.0.0\n"
+"POT-Creation-Date: 2026-05-29 00:00+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"msgid "—"
+msgstr ""
+
+msgid "?"
+msgstr ""
+
+msgid "Abuse"
+msgstr ""
+
+msgid "Account flagged by No-IP — contact support"
+msgstr ""
+
+msgid "Agent"
+msgstr ""
+
+msgid "Already up to date"
+msgstr ""
+
+msgid "Auth"
+msgstr ""
+
+msgid "Authentication failed — check your No-IP credentials"
+msgstr ""
+
+msgid "Backed off"
+msgstr ""
+
+msgid "Cancel"
+msgstr ""
+
+msgid "Close"
+msgstr ""
+
+msgid "Configuration is invalid:\n%s"
+msgstr ""
+
+msgid "Debug mode"
+msgstr ""
+
+msgid "Error"
+msgstr ""
+
+msgid "Hostname not found on your No-IP account"
+msgstr ""
+
+msgid "Hostnames (comma-separated)"
+msgstr ""
+
+msgid "Last attempt:"
+msgstr ""
+
+msgid "Last update:"
+msgstr ""
+
+msgid "Network"
+msgstr ""
+
+msgid "never"
+msgstr ""
+
+msgid "Next update:"
+msgstr ""
+
+msgid "No internet connection — retrying"
+msgstr ""
+
+msgid "no updates yet"
+msgstr ""
+
+msgid "NoHost"
+msgstr ""
+
+msgid "No-IP DDNS Setup"
+msgstr ""
+
+msgid "No-IP DDNS Status"
+msgstr ""
+
+msgid "No-IP service is temporarily unavailable"
+msgstr ""
+
+msgid "OK"
+msgstr ""
+
+msgid "Outage"
+msgstr ""
+
+msgid "Password"
+msgstr ""
+
+msgid "Provider"
+msgstr ""
+
+msgid "Re-enable automatic updates?"
+msgstr ""
+
+msgid "Re-enable updates"
+msgstr ""
+
+msgid "Running"
+msgstr ""
+
+msgid "Save"
+msgstr ""
+
+msgid "Setup"
+msgstr ""
+
+msgid "Start on boot"
+msgstr ""
+
+msgid "Status"
+msgstr ""
+
+msgid "Status: %s"
+msgstr ""
+
+msgid "Stopped"
+msgstr ""
+
+msgid "Suspended — user action required"
+msgstr ""
+
+msgid "Test Connection"
+msgstr ""
+
+msgid "Test result: %s"
+msgstr ""
+
+msgid "unknown"
+msgstr ""
+
+msgid "Unknown outcome"
+msgstr ""
+
+msgid "Update failed — see log"
+msgstr ""
+
+msgid "Update interval (minutes)"
+msgstr ""
+
+msgid "Update Now"
+msgstr ""
+
+msgid "Update successful"
+msgstr ""
+
+msgid "Updating…"
+msgstr ""
+
+msgid "User-Agent"
+msgstr ""
+
+msgid "User-Agent rejected by No-IP — edit User-Agent in Setup"
+msgstr ""
+
+msgid "Username / Email"
+msgstr ""
+
+msgid "Waiting for network"
+msgstr ""
+
+msgid "WAN IP:"
+msgstr ""
+
+

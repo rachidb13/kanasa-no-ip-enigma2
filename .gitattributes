@@ -1,0 +1,23 @@
+# Ensure shell scripts and control files always have LF line endings in the
+# repository and on checkout — CRLF endings cause "bad interpreter: /bin/sh^M"
+# errors on Linux (opkg postinst / prerm, build.sh, deploy.sh, etc.).
+
+* text=auto
+
+*.sh          text eol=lf
+*.py          text eol=lf
+postinst      text eol=lf
+prerm         text eol=lf
+control       text eol=lf
+*.md          text eol=lf
+*.cfg         text eol=lf
+*.pot         text eol=lf
+*.po          text eol=lf
+Makefile      text eol=lf
+
+# Binary assets — do not mangle line endings
+*.png         binary
+*.ipk         binary
+*.gz          binary
+*.mo          binary
+

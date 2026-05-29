@@ -1,0 +1,32 @@
+# Force LF line endings for all text files checked into this repo.
+# This prevents Windows CRLF (\r\n) from breaking shell scripts on the
+# Enigma2 receiver ("^M: bad interpreter" / "#!/bin/sh\r not found").
+
+# Default: normalise all text files to LF on checkout.
+* text=auto eol=lf
+
+# Shell scripts must always be LF — make this explicit.
+*.sh        text eol=lf
+
+# Python source — LF only.
+*.py        text eol=lf
+
+# Conf / template files — LF only.
+*.conf      text eol=lf
+*.md        text eol=lf
+*.txt       text eol=lf
+*.toml      text eol=lf
+*.pot       text eol=lf
+*.po        text eol=lf
+
+# Control files for the .ipk package.
+packaging/CONTROL/control   text eol=lf
+packaging/CONTROL/postinst  text eol=lf
+packaging/CONTROL/prerm     text eol=lf
+
+# Binary files — never touch line endings.
+*.ipk       binary
+*.png       binary
+*.jpg       binary
+*.mo        binary
+

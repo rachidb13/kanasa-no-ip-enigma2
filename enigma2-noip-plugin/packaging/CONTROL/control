@@ -1,0 +1,18 @@
+Package: enigma2-plugin-extensions-noip
+Version: __VERSION__
+Architecture: all
+Section: extensions
+Priority: optional
+Maintainer: enigma2-noip-plugin contributors
+Depends: enigma2 (>= 2.7), python3-core
+Description: KANASA NO-IP — Dynamic DNS updater for No-IP
+ Keeps one or more No-IP hostnames pointed at the receiver's current
+ WAN IP. Provides a Setup screen for credentials and hostnames, a Status
+ screen with manual Update Now and Test Connection actions, and a
+ non-blocking background updater that survives Enigma2 GUI restarts and
+ network drops. Compatible with OpenATV, OpenPLI and (best-effort) DreamOS.
+ .
+ No third-party Python dependencies; uses only the Enigma2-bundled
+ Twisted reactor and Python 3.12 standard library.
+Source: https://github.com/example/enigma2-noip-plugin
+

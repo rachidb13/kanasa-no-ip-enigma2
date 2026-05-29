@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Enigma2 skin XML for the KANASA NO-IP plugin.
+  Constitution §VI: skins live in XML, never inline strings.
+
+  The Status screen is the plugin's main hub. A single eLabel "card" gives the
+  service state a clear home; the window title (drawn by the active skin theme)
+  already shows the plugin name, so we do not add a second title band. Geometry
+  uses HD-friendly proportions and degrades gracefully on custom skins.
+-->
+<skin>
+  <!-- ============================ SETTINGS ============================ -->
+  <screen name="NoIPSetup" position="center,center" size="720,420"
+          title="KANASA NO-IP — Settings">
+    <widget name="version" position="410,8" size="296,22"
+            font="Regular;18" halign="right" foregroundColor="#9f9f9f"
+            transparent="1"/>
+    <!-- Compact config list: explicit itemHeight keeps rows tight (#7) -->
+    <widget name="config" position="20,44" size="680,310"
+            itemHeight="30" scrollbarMode="showOnDemand"/>
+    <widget name="key_red" position="40,378" size="300,30"
+            font="Regular;22" halign="center"
+            foregroundColor="#ff5555" backgroundColor="#000000"
+            transparent="1"/>
+    <widget name="key_green" position="380,378" size="300,30"
+            font="Regular;22" halign="center"
+            foregroundColor="#55ff55" backgroundColor="#000000"
+            transparent="1"/>
+  </screen>
+
+  <!-- ============================== STATUS ============================= -->
+  <screen name="NoIPStatus" position="center,center" size="800,560"
+          title="KANASA NO-IP - Status">
+    <!-- Header: big connection word + version. No eLabel behind these: on some
+         firmware an eLabel paints over overlapping text and hides it. These
+         render directly on the screen background like every other widget. -->
+    <widget name="state_caption" position="24,12" size="500,24"
+            font="Regular;20" foregroundColor="#9f9f9f"/>
+    <widget name="version" position="500,14" size="276,24"
+            font="Regular;18" halign="right" foregroundColor="#9f9f9f"/>
+    <widget name="state_value" position="24,40" size="752,46"
+            font="Regular;36" foregroundColor="#ffffff"/>
+    <eLabel position="24,96" size="752,2" backgroundColor="#333344"/>
+
+    <!-- Info grid -->
+    <widget name="wan_label" position="24,110" size="168,26"
+            font="Regular;20" foregroundColor="#9f9f9f"/>
+    <widget name="wan_value" position="196,110" size="584,26"
+            font="Regular;20" foregroundColor="#00cc66"/>
+    <widget name="hosts_label" position="24,142" size="168,26"
+            font="Regular;20" foregroundColor="#9f9f9f"/>
+    <widget name="hosts_value" position="196,142" size="584,26"
+            font="Regular;20" foregroundColor="#ffffff"/>
+    <widget name="last_label" position="24,174" size="168,26"
+            font="Regular;20" foregroundColor="#9f9f9f"/>
+    <widget name="last_value" position="196,174" size="584,26"
+            font="Regular;20" foregroundColor="#ffffff"/>
+    <widget name="ts_label" position="24,206" size="168,26"
+            font="Regular;20" foregroundColor="#9f9f9f"/>
+    <widget name="ts_value" position="196,206" size="584,26"
+            font="Regular;20" foregroundColor="#ffffff"/>
+    <widget name="next_label" position="24,238" size="168,26"
+            font="Regular;20" foregroundColor="#9f9f9f"/>
+    <widget name="next_value" position="196,238" size="584,26"
+            font="Regular;20" foregroundColor="#ffffff"/>
+
+    <!-- Divider + reason (why the connection failed, on-screen) -->
+    <eLabel position="24,278" size="752,2" backgroundColor="#333344"/>
+    <widget name="reason_label" position="24,288" size="200,24"
+            font="Regular;20" foregroundColor="#9f9f9f"/>
+    <widget name="reason_value" position="24,314" size="752,66"
+            font="Regular;22" foregroundColor="#cccccc"/>
+
+    <!-- Per-hostname breakdown (multi-host setups; empty otherwise) -->
+    <widget name="hosts_detail" position="24,386" size="752,52"
+            font="Regular;20" foregroundColor="#cccccc" transparent="1"/>
+
+    <widget name="hint" position="24,470" size="752,20"
+            font="Regular;17" foregroundColor="#777788"/>
+
+    <!-- Footer color buttons -->
+    <widget name="key_red" position="16,520" size="196,30"
+            font="Regular;22" halign="center"
+            foregroundColor="#ff5555" backgroundColor="#000000" transparent="1"/>
+    <widget name="key_green" position="212,520" size="196,30"
+            font="Regular;22" halign="center"
+            foregroundColor="#55ff55" backgroundColor="#000000" transparent="1"/>
+    <widget name="key_yellow" position="408,520" size="196,30"
+            font="Regular;22" halign="center"
+            foregroundColor="#ffff55" backgroundColor="#000000" transparent="1"/>
+    <widget name="key_blue" position="604,520" size="180,30"
+            font="Regular;22" halign="center"
+            foregroundColor="#5599ff" backgroundColor="#000000" transparent="1"/>
+  </screen>
+</skin>

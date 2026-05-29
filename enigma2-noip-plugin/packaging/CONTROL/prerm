@@ -1,0 +1,25 @@
+#!/bin/sh
+# prerm — enigma2-plugin-extensions-noip
+#
+# T063: best-effort UpdaterService.shutdown() to cancel pending eTimers, then
+# remove /tmp/noip.log. config.plugins.noip.* keys are intentionally retained
+# so a re-install preserves user credentials and hostnames (see contracts/
+# config-schema.md §Migration / uninstall). Users wanting a full wipe can
+# clear the entries via the Enigma2 settings editor.
+
+PLUGIN_DIR="/usr/lib/enigma2/python/Plugins/Extensions/NoIP"
+
+if [ -d "${PLUGIN_DIR}" ]; then
+    PYTHONPATH="${PLUGIN_DIR}" python3 -c "
+try:
+    from noip.updater import UpdaterService
+    UpdaterService.instance().shutdown()
+except Exception:
+    pass
+" 2>/dev/null || true
+fi
+
+rm -f /tmp/noip.log /tmp/noip.log.1 2>/dev/null || true
+
+exit 0
+

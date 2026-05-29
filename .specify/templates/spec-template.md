@@ -125,7 +125,11 @@
   chosen when the feature description did not specify certain details.
 -->
 
+- Target runtime is Python 3.12 on OpenATV ≥ 6.x or OpenPLI ≥ 8.x (Constitution §I, §II).
+- All network operations use Enigma2 Twisted reactor; no asyncio or blocking stdlib I/O (Constitution §IV).
+- Memory budget is shared with the Enigma2 GUI; plugin overhead MUST stay ≤ 8 MB (Constitution §III).
+- Configuration is persisted via Enigma2 ConfigElement API exclusively (Constitution §Technical Constraints).
+- Autostart lifecycle is managed via `config.plugins.noip.autostart` ConfigElement (Constitution §V).
 - [Assumption about target users, e.g., "Users have stable internet connectivity"]
 - [Assumption about scope boundaries, e.g., "Mobile support is out of scope for v1"]
-- [Assumption about data/environment, e.g., "Existing authentication system will be reused"]
 - [Dependency on existing system/service, e.g., "Requires access to the existing user profile API"]

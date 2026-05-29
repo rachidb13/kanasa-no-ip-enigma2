@@ -158,6 +158,17 @@ Examples of foundational tasks (adjust based on your project):
 - [ ] TXXX Security hardening
 - [ ] TXXX Run quickstart.md validation
 
+### Constitution Compliance Tasks (enigma2-noip-plugin)
+
+- [ ] TXXX [P] Memory audit — verify plugin footprint ≤ 8 MB above Enigma2 baseline (Constitution §III)
+- [ ] TXXX [P] Verify all network calls use Twisted reactor / eTimer — no blocking I/O in main thread (Constitution §IV)
+- [ ] TXXX Verify autostart does not leak timers across GUI restarts (Constitution §V)
+- [ ] TXXX [P] Verify all screens inherit `Screen` and use XML skin file (Constitution §VI)
+- [ ] TXXX [P] Verify one-way dependency: `noip/` MUST NOT import from `ui/` (Constitution §VII)
+- [ ] TXXX [P] Verify `__all__` declared in every module (Constitution §VII)
+- [ ] TXXX Test `.ipk` installation on OpenATV ≥ 6.x (Constitution §I)
+- [ ] TXXX Test `.ipk` installation on OpenPLI ≥ 8.x (Constitution §I)
+
 ---
 
 ## Dependencies & Execution Order
